@@ -168,6 +168,11 @@ def main() -> int:
     start_parser.add_argument("name", nargs="?", default="fedora")
     start_parser.add_argument("--dry-run", action="store_true")
 
+    ex_parser = subparsers.add_parser("ex", help="컨테이너 내부 명령어 실행")
+    ex_parser.add_argument("name", help="컨테이너 이름")
+    ex_parser.add_argument("--dry-run", action="store_true")
+    ex_parser.add_argument("command", nargs=argparse.REMAINDER)
+
     argcomplete.autocomplete(parser)
     args = parser.parse_args()
 
@@ -176,7 +181,20 @@ def main() -> int:
 
     if args.subcommand == "st":
         allow_xhost(dry_run=args.dry_run)
-        return exec_cmd(["podman", "start", "-ai", args.name], dry_run=args.dry_run)
+        ret = exec_cmd(["podman", "start", "-ai", args.name], dry_run=args.dry_run)
+        if ret != 0 and not args.dry_run:
+            subprocess.run(["podman", "stop", "-t", "0", args.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return exec_cmd(["podman", "start", "-ai", args.name], dry_run=False)
+        return ret
+
+    if args.subcommand == "ex":
+        allow_xhost(dry_run=args.dry_run)
+        ret = exec_cmd(["podman", "start", args.name], dry_run=args.dry_run)
+        if ret != 0 and not args.dry_run:
+            subprocess.run(["podman", "stop", "-t", "0", args.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            exec_cmd(["podman", "start", args.name], dry_run=False)
+        cmd_args = args.command[1:] if args.command and args.command[0] == "--" else args.command
+        return exec_cmd(["podman", "exec", "-it", args.name, *cmd_args], dry_run=args.dry_run)
 
     if args.subcommand == "run":
         allow_xhost(dry_run=args.dry_run)
