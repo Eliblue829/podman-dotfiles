@@ -3,13 +3,13 @@ mkdir -p /home/dani/ubuntu
 mkdir -p /home/dani/.local/bin
 ```
 
-#install python
+install python
 ```
 sudo apt install python3 python3-argcomplete
 sudo dnf install python3 python3-argcomplete
 ```
 
-#~/.bashrc
+~/.bashrc
 ```
 alias up='sudo dnf upgrade; podman start ubuntu; podman exec -it ubuntu bash -c "sudo apt update && sudo apt upgrade -y"'
 alias po='podman stop --all; poweroff'
@@ -20,7 +20,7 @@ alias=pba"podman build -t my-arch -f /home/dani/.local/bin/Containerfile.arch /h
 alias=pbf="podman build -t my-fedora -f /home/dani/.local/bin/Containerfile /home/dani/.local/bin"
 eval "$(register-python-argcomplete con)"
 ```
-/home/dani/.local/share/applications/spotify.desktop(Example)
+`/home/dani/.local/share/applications/spotify.desktop`(Example)
 ```
 [Desktop Entry]
 Comment=
