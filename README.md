@@ -1,4 +1,4 @@
-# Change `dani` to your own name.
+# Change `dani` to your username.
 
 ```
 mkdir -p ~/.cache-ubuntu
