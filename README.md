@@ -14,7 +14,7 @@ sudo dnf install podman python3 python3-argcomplete
 
 ~/.bashrc
 ```
-alias up='sudo dnf upgrade; podman start ubuntu; podman exec -it ubuntu bash -c "sudo apt update && sudo apt upgrade -y"'
+alias up='sudo dnf upgrade; podman stop -t 0 ubuntu; podman start ubuntu; podman exec -it ubuntu bash -c "sudo apt update && sudo apt upgrade -y"'
 alias con="python3 ~/.local/bin/con"
 alias pbu="podman build -t my-ubuntu -f ~/.local/bin/Containerfile.ubuntu ~/.local/bin"
 alias=pba"podman build -t my-arch -f ~/.local/bin/Containerfile.arch ~/.local/bin"
