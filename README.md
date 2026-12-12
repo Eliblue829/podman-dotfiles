@@ -1,5 +1,5 @@
 ```
-mkdir -p /home/dani/ubuntu
+mkdir -p /home/dani/.cache-ubuntu
 mkdir -p /home/dani/.local/bin
 ```
 
