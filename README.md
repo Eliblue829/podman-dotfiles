@@ -5,8 +5,8 @@ mkdir -p /home/dani/.local/bin
 
 install python
 ```
-sudo apt install python3 python3-argcomplete
-sudo dnf install python3 python3-argcomplete
+sudo apt install podman python3 python3-argcomplete
+sudo dnf install podman python3 python3-argcomplete
 ```
 
 ~/.bashrc
