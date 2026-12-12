@@ -27,7 +27,7 @@ eval "$(register-python-argcomplete con)"
 ```
 [Desktop Entry]
 Comment=
-Exec=podman container cleanup -a; podman start ubuntu && podman exec ubuntu spotify
+Exec=con ex ubuntu spotify
 Name=spotify
 NoDisplay=false
 Path=
