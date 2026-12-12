@@ -1,0 +1,8 @@
+# 우분투 이미지 빌드 -> my-ubuntu
+podman build -t my-ubuntu -f /home/dani/.local/bin/Containerfile.ubuntu /home/dani/.local/bin
+
+# 아치 이미지 빌드 -> my-arch
+podman build -t my-arch -f /home/dani/.local/bin/Containerfile.arch /home/dani/.local/bin
+
+#페도라 빌드
+podman build -t my-fedora -f /home/dani/.local/bin/Containerfile /home/dani/.local/bin

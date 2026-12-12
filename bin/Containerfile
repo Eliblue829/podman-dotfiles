@@ -1,0 +1,12 @@
+FROM registry.fedoraproject.org/fedora:latest
+
+# 1. sudo, 한글 로케일, 기본 유틸 설치
+RUN dnf install -y sudo glibc-langpack-ko && dnf install -y fcitx5-gtk fcitx5-qt google-noto-sans-cjk-kr-fonts
+
+# 2. dani 계정 생성 (호스트와 동일한 UID 1000) 및 비밀번호 없는 sudo 설정
+RUN useradd -m -u 1000 -G wheel dani && \
+    echo "dani ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/dani && \
+    chmod 0440 /etc/sudoers.d/dani
+
+# 3. Rootless userns 환경에서 sudo가 작동하도록 소유권 및 setuid 재설정
+RUN chown root:root /usr/bin/sudo && chmod 4755 /usr/bin/sudo

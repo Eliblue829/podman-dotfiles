@@ -1,0 +1,20 @@
+FROM docker.io/library/archlinux:latest
+
+# 1. 패키지 DB 업데이트 및 sudo 설치
+RUN pacman -Syu --noconfirm && \
+    pacman -S --noconfirm sudo fcitx5-gtk fcitx5-qt noto-fonts-cjk && \
+    pacman -Scc --noconfirm;
+
+# 2. 한글 로케일 활성화 및 기본 로케일 지정
+RUN sed -i 's/^#ko_KR.UTF-8 UTF-8/ko_KR.UTF-8 UTF-8/' /etc/locale.gen && \
+    locale-gen && \
+    echo "LANG=ko_KR.UTF-8" > /etc/locale.conf
+
+ENV LANG=ko_KR.UTF-8
+
+# 3. dani 계정 생성 (UID 1000) 및 비밀번호 없는 sudo 설정
+RUN useradd -m -u 1000 -G wheel dani && \
+    echo "dani ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/dani && \
+    chmod 0440 /etc/sudoers.d/dani && \
+    chown root:root /usr/bin/sudo && \
+    chmod 4755 /usr/bin/sudo

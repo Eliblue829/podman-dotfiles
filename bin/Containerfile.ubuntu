@@ -1,0 +1,29 @@
+FROM docker.io/library/ubuntu:latest
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=ko_KR.UTF-8
+ENV LC_ALL=ko_KR.UTF-8
+ENV GTK_IM_MODULE=fcitx
+ENV QT_IM_MODULE=fcitx
+ENV XMODIFIERS=@im=fcitx
+
+# 1. KAIST 미러로 변경 후 패키지 설치 및 로케일 생성
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates sudo locales fcitx5 fonts-noto-cjk pipewire && \
+    locale-gen ko_KR.UTF-8 && \
+    update-locale LANG=ko_KR.UTF-8 && \
+    rm -rf /var/lib/apt/lists/*
+
+# 2. UID 1000 계정을 dani로 맞추고 비밀번호 없는 sudo 권한 부여
+RUN if id ubuntu >/dev/null 2>&1; then \
+        usermod -l dani -d /home/dani -m ubuntu && groupmod -n dani ubuntu; \
+    elif ! id dani >/dev/null 2>&1; then \
+        useradd -m -u 1000 -s /bin/bash dani; \
+    fi && \
+    echo "dani ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/dani && \
+    chmod 0440 /etc/sudoers.d/dani && \
+    chown root:root /usr/bin/sudo && \
+    chmod 4755 /usr/bin/sudo
+
+USER dani
+WORKDIR /home/dani
