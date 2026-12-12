@@ -1,6 +1,7 @@
 ```
 mkdir -p /home/dani/.cache-ubuntu
 mkdir -p /home/dani/.local/bin
+chmod +x /home/dani/.local/bin/con
 ```
 
 install python
@@ -14,7 +15,7 @@ sudo dnf install podman python3 python3-argcomplete
 alias up='sudo dnf upgrade; podman start ubuntu; podman exec -it ubuntu bash -c "sudo apt update && sudo apt upgrade -y"'
 alias po='podman stop --all; poweroff'
 alias re='podman stop --all; reboot'
-alias con="python3 ~/.local/bin/con.py"
+alias con="python3 ~/.local/bin/con"
 alias pbu="podman build -t my-ubuntu -f /home/dani/.local/bin/Containerfile.ubuntu /home/dani/.local/bin"
 alias=pba"podman build -t my-arch -f /home/dani/.local/bin/Containerfile.arch /home/dani/.local/bin"
 alias=pbf="podman build -t my-fedora -f /home/dani/.local/bin/Containerfile /home/dani/.local/bin"
