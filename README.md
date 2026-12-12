@@ -1,7 +1,9 @@
+# Change `dani` to your own name.
+
 ```
-mkdir -p /home/dani/.cache-ubuntu
-mkdir -p /home/dani/.local/bin
-chmod +x /home/dani/.local/bin/con
+mkdir -p ~/.cache-ubuntu
+mkdir -p ~/.local/bin
+chmod +x ~/.local/bin/con
 ```
 
 install python
