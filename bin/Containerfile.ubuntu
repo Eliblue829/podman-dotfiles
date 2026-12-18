@@ -1,6 +1,7 @@
 FROM docker.io/library/ubuntu:latest
 
 ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Seoul
 ENV LANG=ko_KR.UTF-8
 ENV LC_ALL=ko_KR.UTF-8
 ENV GTK_IM_MODULE=fcitx
@@ -9,7 +10,9 @@ ENV XMODIFIERS=@im=fcitx
 
 # 1. KAIST 미러로 변경 후 패키지 설치 및 로케일 생성
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends ca-certificates sudo locales fcitx5 fonts-noto-cjk pipewire && \
+    apt-get install -y --no-install-recommends ca-certificates sudo locales tzdata fcitx5 fonts-noto-cjk pipewire && \
+    ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
+    echo $TZ > /etc/timezone && \
     locale-gen ko_KR.UTF-8 && \
     update-locale LANG=ko_KR.UTF-8 && \
     rm -rf /var/lib/apt/lists/*
