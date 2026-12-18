@@ -5,6 +5,7 @@
 ```
 mkdir -p ~/.cache-ubuntu
 mkdir -p ~/.local/bin
+mkdir -p ~/podman
 chmod +x ~/.local/bin/con
 source ~/.bashrc
 ```
