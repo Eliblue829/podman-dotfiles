@@ -6,6 +6,7 @@
 mkdir -p ~/.cache-ubuntu
 mkdir -p ~/.local/bin
 chmod +x ~/.local/bin/con
+source ~/.bashrc
 ```
 
 install python
