@@ -28,16 +28,10 @@ eval "$(register-python-argcomplete con)"
 `~/.local/share/applications/spotify.desktop`(Example)
 ```
 [Desktop Entry]
-Comment=
-Exec=con ex ubuntu spotify
 Name=spotify
-NoDisplay=false
-Path=
-PrefersNonDefaultGPU=false
-StartupNotify=true
+Exec=/var/home/dani/.local/bin/con ex ubuntu spotify
+Icon=
 Terminal=false
-TerminalOptions=
 Type=Application
-X-KDE-SubstituteUID=false
-X-KDE-Username=
+
 ```
